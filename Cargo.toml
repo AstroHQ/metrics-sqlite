@@ -21,6 +21,9 @@ metrics = "0.24"
 thiserror = "2.0"
 tracing = "0.1"
 csv = { version = "1.1.6", optional = true }
+# Optional rullite columnar snapshot backend (experimental): the
+# kernels crate only — no second SQLite binding is linked.
+rulite-kernels = { git = "https://github.com/AIKitLLC/rul-sqlite", rev = "b254592b6a29ce7afd4150eb2bbd7a9f671754b6", optional = true }
 serde = { version = "1.0", optional = true }
 tokio = { version = "1.20", features = ["sync"] }
 
@@ -34,8 +37,13 @@ tempfile = "3"
 [features]
 default = []
 log_dropped_metrics = []
+rulite-snapshot = ["dep:rulite-kernels"]
 export_csv = ["csv", "serde/derive"]
 import_csv = ["csv", "serde/derive"]
+
+[[example]]
+name = "rulite_bench"
+required-features = ["rulite-snapshot"]
 
 [[example]]
 name = "export_csv"

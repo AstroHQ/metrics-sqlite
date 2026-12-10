@@ -93,6 +93,14 @@ impl MetricsDb {
         Ok(sessions)
     }
 
+    /// Load a rullite columnar snapshot of the metrics table
+    /// (feature `rulite-snapshot`). SQLite stays the source of
+    /// truth; the snapshot is a derived, rebuildable read model.
+    #[cfg(feature = "rulite-snapshot")]
+    pub fn rulite_snapshot(&mut self) -> Result<crate::rulite_snapshot::RuliteSnapshot> {
+        crate::rulite_snapshot::RuliteSnapshot::from_connection(&mut self.db)
+    }
+
     /// Returns list of metrics keys stored in the database
     pub fn available_keys(&mut self) -> Result<Vec<String>> {
         use crate::schema::metric_keys::dsl::*;
