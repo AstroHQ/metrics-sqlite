@@ -134,6 +134,8 @@ impl MetricsError {
 pub type Result<T, E = MetricsError> = std::result::Result<T, E>;
 
 mod maintenance;
+#[cfg(feature = "rulite-snapshot")]
+pub mod rulite_snapshot;
 mod metrics_db;
 mod models;
 mod recorder;
